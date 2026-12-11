@@ -107,7 +107,7 @@ export function PricingPage(props: MarketingProps) {
         <div className="row g-4">
           {PLANS.map((plan) => (
             <div key={plan.id} className="col-md-4">
-              <div className={`pricing-card h-100 ${plan.popular ? 'pricing-card--popular' : ''}`}>
+              <div className={`pricing-card ${plan.popular ? 'pricing-card--popular' : ''}`}>
                 {plan.popular && <span className="badge bg-primary pricing-card__badge">Most Popular</span>}
                 <div className="pricing-card__header">
                   <h2 className="h5 fw-bold mb-1">{plan.name}</h2>

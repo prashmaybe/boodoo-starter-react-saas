@@ -35,16 +35,31 @@ export function AppShell({
   children,
 }: AppShellProps) {
   const [notifOpen, setNotifOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const unreadCount = notifications.filter((n) => n.unread).length;
 
   return (
     <div className="d-flex min-vh-100 bg-body">
-      <aside className="sidebar border-end p-3 d-none d-lg-flex flex-column" style={{ width: '250px', flexShrink: 0 }}>
+      <aside className="sidebar border-end p-2 d-none d-lg-flex flex-column" style={{ width: sidebarCollapsed ? '64px' : '230px', flexShrink: 0, transition: 'width 0.2s ease' }}>
         <div className="d-flex align-items-center justify-content-between mb-4">
-          <button type="button" className="btn btn-link text-decoration-none fw-bold fs-5 p-0" onClick={() => onNavigate('/')}>
-            BooDoo SaaS
-          </button>
-          <Badge variant="primary">Pro</Badge>
+          {!sidebarCollapsed && (
+            <button type="button" className="btn btn-link text-decoration-none fw-bold fs-5 p-0" onClick={() => onNavigate('/')}>
+              BooDoo SaaS
+            </button>
+          )}
+          <div className="d-flex align-items-center gap-1">
+            {!sidebarCollapsed && <Badge variant="primary">Pro</Badge>}
+            <Button
+              variant="outline-secondary"
+              size="sm"
+              onClick={() => setSidebarCollapsed((c) => !c)}
+              aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            >
+              {sidebarCollapsed ? '»' : '«'}
+            </Button>
+          </div>
         </div>
         <nav className="nav flex-column gap-1 flex-grow-1" aria-label="App navigation">
           {NAV_ITEMS.map((item) => {
@@ -53,17 +68,19 @@ export function AppShell({
               <button
                 key={item.path}
                 type="button"
-                className={`nav-link text-start border-0 bg-transparent rounded px-3 py-2 ${active ? 'active fw-semibold bg-primary text-white' : 'text-body'}`}
+                title={item.label}
+                className={`nav-link border-0 bg-transparent rounded px-2 py-1 ${sidebarCollapsed ? 'text-center' : 'text-start'} ${active ? 'active fw-semibold bg-primary text-white' : 'text-body'}`}
+                style={{ padding: '0.4rem 0.65rem' }}
                 onClick={() => onNavigate(item.path)}
               >
-                {item.label}
+                {sidebarCollapsed ? item.label.slice(0, 2).toUpperCase() : item.label}
               </button>
             );
           })}
         </nav>
         <div className="pt-3 border-top">
-          <Button variant="outline-secondary" className="w-100" onClick={onLogout}>
-            Sign Out
+          <Button variant="outline-secondary" className="w-100" onClick={onLogout} title="Sign Out">
+            {sidebarCollapsed ? 'Out' : 'Sign Out'}
           </Button>
         </div>
       </aside>
@@ -71,6 +88,9 @@ export function AppShell({
       <div className="flex-grow-1 d-flex flex-column min-w-0">
         <header className="navbar border-bottom px-4 py-2 d-flex align-items-center justify-content-between">
           <div className="d-flex align-items-center gap-2">
+            <Button variant="outline-secondary" size="sm" className="d-lg-none" onClick={() => setMobileNavOpen((o) => !o)} aria-label="Toggle navigation">
+              Menu
+            </Button>
             <span className="fw-semibold d-lg-none">BooDoo SaaS</span>
             <span className="text-body-secondary small d-none d-md-inline">Workspace: Acme Corp</span>
           </div>
@@ -121,6 +141,30 @@ export function AppShell({
             </div>
           </div>
         </header>
+
+        {mobileNavOpen && (
+          <nav className="d-lg-none border-bottom p-3 d-flex flex-column gap-1 bg-body" aria-label="Mobile navigation">
+            {NAV_ITEMS.map((item) => {
+              const active = currentPath === item.path;
+              return (
+                <button
+                  key={item.path}
+                  type="button"
+                  className={`nav-link text-start border-0 bg-transparent rounded px-3 py-2 ${active ? 'active fw-semibold bg-primary text-white' : 'text-body'}`}
+                  onClick={() => {
+                    onNavigate(item.path);
+                    setMobileNavOpen(false);
+                  }}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+            <Button variant="outline-secondary" size="sm" className="mt-2" onClick={onLogout}>
+              Sign Out
+            </Button>
+          </nav>
+        )}
 
         <main className="flex-grow-1 p-4">
           <div className="container-fluid">{children}</div>

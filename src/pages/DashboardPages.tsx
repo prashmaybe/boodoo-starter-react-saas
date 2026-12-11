@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Button, Badge, Card } from 'boodoo/react';
 import { INITIAL_PROJECTS, INITIAL_TEAM, INVOICES, PLANS, type Project, type TeamMember } from '../data/mockSaaS';
+import { RevenueAreaChart, ApiUsageBarChart } from '../components/Charts';
 
 export function DashboardPage({ onNavigate }: { onNavigate: (path: string) => void }) {
   const kpis = [
@@ -23,7 +24,7 @@ export function DashboardPage({ onNavigate }: { onNavigate: (path: string) => vo
       <div className="row g-3">
         {kpis.map((kpi) => (
           <div key={kpi.label} className="col-sm-6 col-xl-3">
-            <Card className="p-3 h-100">
+            <Card className="p-3">
               <p className="text-body-secondary small mb-1">{kpi.label}</p>
               <div className="d-flex align-items-baseline justify-content-between">
                 <span className="h4 fw-bold mb-0">{kpi.value}</span>
@@ -35,8 +36,29 @@ export function DashboardPage({ onNavigate }: { onNavigate: (path: string) => vo
       </div>
 
       <div className="row g-4">
+        <div className="col-lg-6">
+          <Card className="p-1">
+            <div className="d-flex justify-content-between align-items-center mb-3">
+              <h2 className="h5 fw-semibold mb-0">MRR Growth (6 Months)</h2>
+              <Badge variant="success">+75% vs Jul</Badge>
+            </div>
+            <RevenueAreaChart />
+          </Card>
+        </div>
+        <div className="col-lg-6">
+          <Card className="p-1">
+            <div className="d-flex justify-content-between align-items-center mb-3">
+              <h2 className="h5 fw-semibold mb-0">API Requests (Last 7 Days)</h2>
+              <Badge variant="primary">420.1k total</Badge>
+            </div>
+            <ApiUsageBarChart />
+          </Card>
+        </div>
+      </div>
+
+      <div className="row g-4">
         <div className="col-lg-7">
-          <Card className="p-4 h-100">
+          <Card className="p-1">
             <h2 className="h5 fw-semibold mb-3">Recent Projects</h2>
             <div className="table-responsive">
               <table className="table align-middle mb-0">
@@ -74,7 +96,7 @@ export function DashboardPage({ onNavigate }: { onNavigate: (path: string) => vo
         </div>
 
         <div className="col-lg-5">
-          <Card className="p-4 h-100">
+          <Card className="p-1">
             <h2 className="h5 fw-semibold mb-3">Workspace Quotas</h2>
             <div className="d-flex flex-column gap-3">
               <div className="usage-meter">
@@ -140,7 +162,7 @@ export function ProjectsPage({ onNavigate }: { onNavigate: (path: string) => voi
         </form>
       </div>
 
-      <Card className="p-4">
+      <Card className="p-1">
         <div className="mb-3" style={{ maxWidth: '320px' }}>
           <label htmlFor="search-projects" className="visually-hidden">Search projects</label>
           <input id="search-projects" name="search" type="search" className="form-control" placeholder="Filter projects..." value={query} onChange={(e) => setQuery(e.target.value)} />
@@ -204,7 +226,7 @@ export function ProjectDetailPage({ projectId, onNavigate }: { projectId: string
         </div>
         <Badge variant={project.status === 'Active' ? 'success' : 'secondary'}>{project.status}</Badge>
       </div>
-      <Card className="p-4">
+      <Card className="p-1">
         <h2 className="h5 fw-semibold mb-2">Project Overview</h2>
         <p className="text-body-secondary mb-3">Last updated {project.updatedAt}. Current quota utilization: {project.usagePct}%.</p>
         <div className="usage-meter">
@@ -249,7 +271,7 @@ export function TeamPage() {
         </form>
       </div>
 
-      <Card className="p-4">
+      <Card className="p-1">
         <div className="table-responsive">
           <table className="table align-middle mb-0">
             <thead>
@@ -285,7 +307,7 @@ export function BillingPage() {
   return (
     <div className="d-flex flex-column gap-4">
       <h1 className="h3 fw-bold mb-0">Billing & Subscription</h1>
-      <Card className="p-4">
+      <Card className="p-1">
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-3">
           <div>
             <div className="d-flex align-items-center gap-2 mb-1">
@@ -298,7 +320,7 @@ export function BillingPage() {
         </div>
       </Card>
 
-      <Card className="p-4">
+      <Card className="p-1">
         <h2 className="h5 fw-semibold mb-3">Invoices</h2>
         <div className="table-responsive">
           <table className="table align-middle mb-0">

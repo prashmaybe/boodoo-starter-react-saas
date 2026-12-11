@@ -4,28 +4,40 @@ import { AUDIT_LOGS } from '../data/mockSaaS';
 
 export function ProfileSettingsPage() {
   const [saved, setSaved] = useState(false);
+  const [fullName, setFullName] = useState(() => localStorage.getItem('saas_profile_name') || 'Aarav Sharma');
+  const [email, setEmail] = useState(() => localStorage.getItem('saas_profile_email') || 'aarav@acme.io');
+  const [timezone, setTimezone] = useState(() => localStorage.getItem('saas_profile_tz') || 'Asia/Kolkata');
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    localStorage.setItem('saas_profile_name', fullName);
+    localStorage.setItem('saas_profile_email', email);
+    localStorage.setItem('saas_profile_tz', timezone);
+    setSaved(true);
+    setTimeout(() => setSaved(false), 3000);
+  };
 
   return (
-    <div className="d-flex flex-column gap-4" style={{ maxWidth: '680px' }}>
+    <div className="d-flex flex-column gap-4 w-100">
       <h1 className="h3 fw-bold mb-0">Profile Settings</h1>
       {saved && (
         <div className="alert alert-success mb-0" role="alert">
           <span>Profile updated successfully.</span>
         </div>
       )}
-      <Card className="p-4">
-        <form onSubmit={(e) => { e.preventDefault(); setSaved(true); }} className="d-flex flex-column gap-3">
+      <Card className="p-1">
+        <form onSubmit={handleSave} className="d-flex flex-column gap-3">
           <div>
             <label htmlFor="profile-name" className="form-label">Full Name</label>
-            <input id="profile-name" name="fullName" type="text" className="form-control" defaultValue="Aarav Sharma" />
+            <input id="profile-name" name="fullName" type="text" className="form-control" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
           </div>
           <div>
             <label htmlFor="profile-email" className="form-label">Email Address</label>
-            <input id="profile-email" name="email" type="email" className="form-control" defaultValue="aarav@acme.io" />
+            <input id="profile-email" name="email" type="email" className="form-control" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </div>
           <div>
             <label htmlFor="profile-tz" className="form-label">Timezone</label>
-            <select id="profile-tz" name="timezone" className="form-select" defaultValue="Asia/Kolkata">
+            <select id="profile-tz" name="timezone" className="form-select" value={timezone} onChange={(e) => setTimezone(e.target.value)}>
               <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
               <option value="UTC">UTC</option>
               <option value="America/New_York">America/New_York (EST)</option>
@@ -52,9 +64,9 @@ export function SecuritySettingsPage() {
   };
 
   return (
-    <div className="d-flex flex-column gap-4" style={{ maxWidth: '720px' }}>
+    <div className="d-flex flex-column gap-4 w-100">
       <h1 className="h3 fw-bold mb-0">Security & API Keys</h1>
-      <Card className="p-4">
+      <Card className="p-1">
         <h2 className="h5 fw-semibold mb-2">Production API Key</h2>
         <p className="text-body-secondary small mb-3">Use this key to authenticate server-side requests.</p>
         <div className="api-key-field">
@@ -76,7 +88,7 @@ export function SecuritySettingsPage() {
 
 export function NotificationSettingsPage() {
   return (
-    <div className="d-flex flex-column gap-4" style={{ maxWidth: '680px' }}>
+    <div className="d-flex flex-column gap-4 w-100">
       <h1 className="h3 fw-bold mb-0">Notification Preferences</h1>
       <Card className="p-4 d-flex flex-column gap-3">
         {[
@@ -98,7 +110,7 @@ export function AuditLogPage() {
   return (
     <div className="d-flex flex-column gap-4">
       <h1 className="h3 fw-bold mb-0">Audit Log</h1>
-      <Card className="p-4">
+      <Card className="p-1">
         <div className="table-responsive">
           <table className="table align-middle mb-0">
             <thead>
