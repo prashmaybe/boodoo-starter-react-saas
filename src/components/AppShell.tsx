@@ -40,7 +40,7 @@ export function AppShell({
   const unreadCount = notifications.filter((n) => n.unread).length;
 
   return (
-    <div className="d-flex min-vh-100 bg-body">
+    <div className="d-flex min-vh-100 w-100 bg-body">
       <aside className="sidebar border-end p-2 d-none d-lg-flex flex-column" style={{ width: sidebarCollapsed ? '64px' : '230px', flexShrink: 0, transition: 'width 0.2s ease' }}>
         <div className="d-flex align-items-center justify-content-between mb-4">
           {!sidebarCollapsed && (
