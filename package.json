@@ -1,0 +1,26 @@
+{
+  "name": "boodoo-starter-react-saas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Complete SaaS Starter Application built with Boodoo Framework, React, TypeScript & Vite",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "boodoo": "file:../budu",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  },
+  "license": "MIT"
+}

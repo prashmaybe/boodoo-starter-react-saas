@@ -1,0 +1,131 @@
+import React, { useState } from 'react';
+import { Button, Badge } from 'boodoo/react';
+import type { NotificationItem } from '../data/mockSaaS';
+
+interface AppShellProps {
+  currentPath: string;
+  onNavigate: (path: string) => void;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
+  notifications: NotificationItem[];
+  onMarkAllRead: () => void;
+  onLogout: () => void;
+  children: React.ReactNode;
+}
+
+const NAV_ITEMS = [
+  { path: '/app', label: 'Dashboard' },
+  { path: '/app/projects', label: 'Projects' },
+  { path: '/app/team', label: 'Team' },
+  { path: '/app/billing', label: 'Billing' },
+  { path: '/app/audit-log', label: 'Audit Log' },
+  { path: '/app/settings/profile', label: 'Profile Settings' },
+  { path: '/app/settings/security', label: 'Security & API Keys' },
+  { path: '/app/settings/notifications', label: 'Notifications' },
+];
+
+export function AppShell({
+  currentPath,
+  onNavigate,
+  theme,
+  onToggleTheme,
+  notifications,
+  onMarkAllRead,
+  onLogout,
+  children,
+}: AppShellProps) {
+  const [notifOpen, setNotifOpen] = useState(false);
+  const unreadCount = notifications.filter((n) => n.unread).length;
+
+  return (
+    <div className="d-flex min-vh-100 bg-body">
+      <aside className="sidebar border-end p-3 d-none d-lg-flex flex-column" style={{ width: '250px', flexShrink: 0 }}>
+        <div className="d-flex align-items-center justify-content-between mb-4">
+          <button type="button" className="btn btn-link text-decoration-none fw-bold fs-5 p-0" onClick={() => onNavigate('/')}>
+            BooDoo SaaS
+          </button>
+          <Badge variant="primary">Pro</Badge>
+        </div>
+        <nav className="nav flex-column gap-1 flex-grow-1" aria-label="App navigation">
+          {NAV_ITEMS.map((item) => {
+            const active = currentPath === item.path;
+            return (
+              <button
+                key={item.path}
+                type="button"
+                className={`nav-link text-start border-0 bg-transparent rounded px-3 py-2 ${active ? 'active fw-semibold bg-primary text-white' : 'text-body'}`}
+                onClick={() => onNavigate(item.path)}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
+        <div className="pt-3 border-top">
+          <Button variant="outline-secondary" className="w-100" onClick={onLogout}>
+            Sign Out
+          </Button>
+        </div>
+      </aside>
+
+      <div className="flex-grow-1 d-flex flex-column min-w-0">
+        <header className="navbar border-bottom px-4 py-2 d-flex align-items-center justify-content-between">
+          <div className="d-flex align-items-center gap-2">
+            <span className="fw-semibold d-lg-none">BooDoo SaaS</span>
+            <span className="text-body-secondary small d-none d-md-inline">Workspace: Acme Corp</span>
+          </div>
+          <div className="d-flex align-items-center gap-2">
+            <Button variant="outline-secondary" size="sm" onClick={onToggleTheme}>
+              {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+            </Button>
+
+            <div className="notification-center">
+              <Button
+                variant="outline-secondary"
+                size="sm"
+                className="notification-center__trigger"
+                onClick={() => setNotifOpen((o) => !o)}
+              >
+                <span>Alerts</span>
+                {unreadCount > 0 && (
+                  <span className="badge bg-danger rounded-pill notification-center__badge">{unreadCount}</span>
+                )}
+              </Button>
+              {notifOpen && (
+                <div className="notification-center__panel position-absolute end-0 mt-2" style={{ zIndex: 1050 }}>
+                  <div className="notification-center__header">
+                    <span className="fw-semibold small">Notifications</span>
+                    <button
+                      type="button"
+                      className="btn btn-link btn-sm p-0 text-decoration-none"
+                      onClick={onMarkAllRead}
+                    >
+                      Mark all read
+                    </button>
+                  </div>
+                  <ul className="notification-center__list">
+                    {notifications.map((n) => (
+                      <li
+                        key={n.id}
+                        className={`notification-center__item ${n.unread ? 'notification-center__item--unread' : ''}`}
+                      >
+                        <div>
+                          <p className="mb-1 small">{n.title}</p>
+                          <span className="text-body-secondary" style={{ fontSize: '0.75rem' }}>{n.time}</span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        </header>
+
+        <main className="flex-grow-1 p-4">
+          <div className="container-fluid">{children}</div>
+        </main>
+      </div>
+    </div>
+  );
+}
