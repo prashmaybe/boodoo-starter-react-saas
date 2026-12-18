@@ -34,11 +34,17 @@
 }
 
 html,
-body {
+body,
+.bg-body {
   width: 100%;
   min-height: 100vh;
   margin: 0;
   background-color: var(--saas-bg) !important;
+  color: var(--saas-text) !important;
+}
+
+.bg-body-tertiary {
+  background-color: var(--saas-surface-muted) !important;
   color: var(--saas-text) !important;
 }
 
@@ -322,4 +328,152 @@ h6,
   background-color: var(--saas-surface) !important;
   border-color: var(--saas-border) !important;
   color: var(--saas-text-muted) !important;
+}
+
+/* Pricing Card Styles (matching html-saas/pricing.html) */
+.pricing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.08);
+}
+
+.pricing-card--popular {
+  border: 2px solid var(--boodoo-primary, #7c3aed) !important;
+  box-shadow: 0 16px 32px -12px rgba(124, 58, 237, 0.2);
+}
+
+.pricing-card__badge {
+  position: absolute;
+  top: -0.75rem;
+  right: 1.5rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pricing-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin: 1.5rem 0 0.25rem;
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.pricing-card__period {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--boodoo-secondary-color, #6c757d);
+}
+
+.pricing-card__features {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-grow: 1;
+}
+
+.pricing-card__features li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.95rem;
+}
+
+.pricing-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Auth Card Styles (matching html-saas/login.html) */
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 1rem;
+  border: 1px solid var(--saas-border);
+  background: var(--saas-surface);
+  color: var(--saas-text);
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.08);
+}
+
+.auth-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--boodoo-secondary-color, #6c757d);
+  font-size: 0.85rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--boodoo-border-color, rgba(0, 0, 0, 0.1));
+}
+
+/* Signup Card Styles (matching html-saas/signup.html) */
+.signup-card {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid var(--saas-border);
+  background: var(--saas-surface);
+  color: var(--saas-text);
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.08);
+}
+
+.signup-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.signup-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--boodoo-secondary-color, #6c757d);
+  font-size: 0.85rem;
+}
+
+.signup-divider::before,
+.signup-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--boodoo-border-color, rgba(0, 0, 0, 0.1));
 }
