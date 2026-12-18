@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "boodoo": "^1.4.2",
+    "haticons": "^1.0.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

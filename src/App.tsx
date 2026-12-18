@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { BoodooProvider } from 'boodoo/react';
 import { INITIAL_NOTIFICATIONS, type NotificationItem } from './data/mockSaaS';
 import { AppShell } from './components/AppShell';
-import { LandingPage, PricingPage, ChangelogPage } from './pages/MarketingPages';
+import { LandingPage, PricingPage, ChangelogPage, TermsPage } from './pages/MarketingPages';
 import { LoginPage, SignupPage, ForgotPasswordPage, VerifyOtpPage, OnboardingPage } from './pages/AuthPages';
 import { DashboardPage, ProjectsPage, ProjectDetailPage, TeamPage, BillingPage } from './pages/DashboardPages';
 import { ProfileSettingsPage, SecuritySettingsPage, NotificationSettingsPage, AuditLogPage, NotFoundPage } from './pages/SettingsPages';
@@ -35,6 +35,7 @@ export default function App() {
     if (path === '/') return <LandingPage onNavigate={navigate} theme={theme} onToggleTheme={toggleTheme} />;
     if (path === '/pricing') return <PricingPage onNavigate={navigate} theme={theme} onToggleTheme={toggleTheme} />;
     if (path === '/changelog') return <ChangelogPage onNavigate={navigate} theme={theme} onToggleTheme={toggleTheme} />;
+    if (path === '/terms') return <TermsPage onNavigate={navigate} theme={theme} onToggleTheme={toggleTheme} />;
     if (path === '/login') return <LoginPage onNavigate={navigate} onLogin={() => {}} />;
     if (path === '/signup') return <SignupPage onNavigate={navigate} onLogin={() => {}} />;
     if (path === '/forgot-password') return <ForgotPasswordPage onNavigate={navigate} />;
