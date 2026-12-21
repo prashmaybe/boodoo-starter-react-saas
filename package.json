@@ -11,8 +11,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "boodoo": "^1.4.2",
-    "haticons": "^1.0.3",
+    "boodoo": "^1.4.4",
+    "haticons": "^1.0.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
